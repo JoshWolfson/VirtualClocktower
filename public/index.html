@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Clocktower</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><h1>Virtual Clocktower</h1><p>An unofficial tabletop for Blood on the Clocktower</p></header>
+  <main>
+    <section id="welcome" class="panel">
+      <h2>Join the town</h2>
+      <label>Your name <input id="name" maxlength="40" autocomplete="nickname"></label>
+      <div class="actions">
+        <button id="create">Create lobby</button>
+        <label>Lobby code <input id="code" maxlength="8" autocomplete="off"></label>
+        <button id="join">Join lobby</button>
+      </div>
+      <p>The person creating the lobby is the storyteller. Share the lobby code with your players.</p>
+    </section>
+    <section id="lobby" hidden>
+      <div class="panel lobby-heading">
+        <div><h2>Lobby <span id="lobby-code"></span></h2><p id="status"></p></div>
+        <button id="leave">Leave lobby</button>
+      </div>
+      <div class="layout">
+        <section class="panel">
+          <h2>Town and breakout rooms</h2>
+          <p>Room membership is visible to everyone. Audio and video are shared only with people in your room.</p>
+          <div id="rooms"></div>
+          <form id="room-form" class="actions"><label>New room <input id="room-name" maxlength="40" required></label><button>Create room</button></form>
+          <h3>Camera and microphone</h3>
+          <div class="actions"><button id="mic">Enable microphone</button><button id="camera">Enable camera</button></div>
+          <p>Allow browser permissions. Media requires HTTPS or localhost.</p>
+          <div id="videos" class="videos"></div>
+        </section>
+        <section class="panel">
+          <h2>Grimoire</h2>
+          <div class="actions"><strong id="phase"></strong><button id="phase-button" hidden></button></div>
+          <p>Players can see their own character. Only the storyteller can see everyone’s characters and reminders.</p>
+          <div id="players" class="players"></div>
+        </section>
+        <section class="panel">
+          <h2>Script</h2>
+          <div id="script-controls" hidden>
+            <label>Load a custom JSON script <input id="script-file" type="file" accept=".json,application/json"></label>
+            <p>Use an array of character objects with name, team and ability. A <code>_meta</code> entry is ignored.</p>
+          </div>
+          <div id="script"></div>
+        </section>
+      </div>
+    </section>
+    <p id="error" role="alert"></p>
+  </main>
+</body>
+</html>

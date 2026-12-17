@@ -1,0 +1,14 @@
+{
+  "name": "virtualclocktower",
+  "version": "1.0.0",
+  "description": "A website for playing Blood on the Clocktower online",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
