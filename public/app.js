@@ -144,10 +144,12 @@ function makePeer(other) {
   const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
   const figure = element('figure');
   const video = document.createElement('video'); video.autoplay = true; video.playsInline = true;
+  const remoteStream = new MediaStream();
+  video.srcObject = remoteStream;
   figure.append(video, element('figcaption', other.name)); $('videos').append(figure);
   const peer = { pc, figure, candidates: [], senders: {} };
   peers.set(other.id, peer);
-  pc.ontrack = event => { video.srcObject = event.streams[0] || new MediaStream([event.track]); };
+  pc.ontrack = event => { remoteStream.addTrack(event.track); };
   pc.onicecandidate = event => { if (event.candidate) action({ type: 'signal', to: other.id, data: { candidate: event.candidate } }); };
   if (session.id < other.id) {
     for (const kind of ['audio', 'video']) {
