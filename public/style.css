@@ -1,0 +1,24 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #17141b; color: #f3ece7; }
+body { margin: 0; }
+header { background: #34202b; padding: 1.2rem max(1rem, calc((100% - 1500px) / 2)); border-bottom: 3px solid #ad685c; }
+h1, h2, h3, p { margin-top: 0; }
+header h1 { margin-bottom: .2rem; }
+header p { margin-bottom: 0; color: #e4c4b8; }
+main { max-width: 1500px; padding: 1rem; margin: auto; }
+.panel { background: #28232e; border: 1px solid #514252; border-radius: .6rem; padding: 1rem; margin-bottom: 1rem; }
+.layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; align-items: start; }
+.actions, .lobby-heading { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+.lobby-heading { justify-content: space-between; }
+label { display: grid; gap: .25rem; }
+input, select, button, textarea { font: inherit; color: inherit; background: #19161e; border: 1px solid #796573; border-radius: .3rem; padding: .5rem; }
+button { cursor: pointer; background: #69404a; }
+button:hover { background: #87515b; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #f5bb7d; }
+.room, .player, .role { padding: .7rem 0; border-top: 1px solid #514252; }
+.room h3, .player h3, .role h3 { margin-bottom: .3rem; }
+.player label { margin-top: .5rem; }
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem; margin-top: 1rem; }
+.videos figure { margin: 0; min-width: 0; }
+video { width: 100%; background: #09080a; border-radius: .3rem; }
+#error { color: #ffc0ad; white-space: pre-wrap; }
+[hidden] { display: none !important; }
